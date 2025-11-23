@@ -15,6 +15,7 @@ public class SetInteractiveShaderEffects : MonoBehaviour
  
     private void Update()
     {
+        if(target == null) return;
         transform.position = new Vector3(target.transform.position.x, transform.position.y, target.transform.position.z);
         Shader.SetGlobalVector("_Position", transform.position);
     }
