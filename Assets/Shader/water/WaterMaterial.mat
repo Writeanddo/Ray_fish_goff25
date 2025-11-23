@@ -46,12 +46,12 @@ Material:
     - _QueueOffset: 0
     - _RefractionScale: 1
     - _RefractionSpeed: 0.043
-    - _RefractionStrenght: 0.327
-    - _waterDepth: 3.47
+    - _RefractionStrenght: 0.098
+    - _waterDepth: 2.65
     m_Colors:
-    - _DeepWater: {r: 0, g: 0.812233, b: 1, a: 0.12156863}
+    - _DeepWater: {r: 0, g: 0.812233, b: 1, a: 0.13333334}
     - _FoamColor: {r: 0.8074048, g: 0.9056604, b: 0.9008033, a: 1}
-    - _SurfaceWater: {r: 0, g: 1, b: 0.8676088, a: 0.2901961}
+    - _SurfaceWater: {r: 0, g: 1, b: 0.8676088, a: 0.16862746}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
 --- !u!114 &1442376146006838081

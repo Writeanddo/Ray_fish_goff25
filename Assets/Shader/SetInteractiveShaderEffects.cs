@@ -5,7 +5,7 @@ public class SetInteractiveShaderEffects : MonoBehaviour
 [SerializeField]
     RenderTexture rt;
     [SerializeField]
-    Transform target;
+    public Transform target;
     // Start is called before the first frame update
     void Awake()
     {

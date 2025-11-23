@@ -5,6 +5,7 @@ public class InputManager : MonoBehaviour
 {
     public static InputManager Instance;
 
+    
     void Awake() => Instance = this;
 
     void Update()
