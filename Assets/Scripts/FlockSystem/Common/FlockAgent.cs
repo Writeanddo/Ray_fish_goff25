@@ -260,12 +260,22 @@ public class FlockAgent : MonoBehaviour
         float distFront = pos.z - minZ;
         float distBack = maxZ - pos.z;
 
-        if (distLeft < zoneBorderMargin) avoid += Vector3.right * Mathf.Exp(-(distLeft / zoneBorderMargin) * 3f);
-        if (distRight < zoneBorderMargin) avoid += Vector3.left * Mathf.Exp(-(distRight / zoneBorderMargin) * 3f);
-        if (distFront < zoneBorderMargin) avoid += Vector3.forward * Mathf.Exp(-(distFront / zoneBorderMargin) * 3f);
-        if (distBack < zoneBorderMargin) avoid += Vector3.back * Mathf.Exp(-(distBack / zoneBorderMargin) * 3f);
+        if (distLeft < zoneBorderMargin)
+            avoid += Vector3.right * Mathf.Exp(-(distLeft / zoneBorderMargin) * 3f);
 
-        return avoid.normalized;
+        if (distRight < zoneBorderMargin)
+            avoid += Vector3.left * Mathf.Exp(-(distRight / zoneBorderMargin) * 3f);
+
+        if (distFront < zoneBorderMargin)
+            avoid += Vector3.forward * Mathf.Exp(-(distFront / zoneBorderMargin) * 3f);
+
+        if (distBack < zoneBorderMargin)
+            avoid += Vector3.back * Mathf.Exp(-(distBack / zoneBorderMargin) * 3f);
+
+        // Force XZ only — no vertical steering
+        avoid.y = 0f;
+
+        return avoid == Vector3.zero ? Vector3.zero : avoid.normalized;
     }
 
 
@@ -273,15 +283,19 @@ public class FlockAgent : MonoBehaviour
     // If an obstacle is close, reflect movement direction away from it
     private Vector3 GetInternalObstacleAvoidance()
     {
-        // Raycast forward
         if (Physics.Raycast(transform.position, transform.forward, out var hit, obstacleAvoidDistance, obstacleMask))
         {
-            // Reflect to steer away
-            return Vector3.Reflect(transform.forward, hit.normal).normalized * obstacleAvoidStrength;
+            Vector3 reflect = Vector3.Reflect(transform.forward, hit.normal);
+
+            // Force XZ only
+            reflect.y = 0f;
+
+            return reflect.normalized * obstacleAvoidStrength;
         }
 
         return Vector3.zero;
     }
+
 
     /// <summary>
     /// Enters the guided movement state (overrides normal flock/danger behavior)
