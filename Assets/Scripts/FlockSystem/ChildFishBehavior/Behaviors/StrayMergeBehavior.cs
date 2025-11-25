@@ -27,6 +27,10 @@ public class StrayMergeBehavior
         {
             if (fish.isStrayed && !fish.isImprisoned)
             {
+                if (fish.isPufferFish)
+                {
+                    fish.anim.SetBool("IsPuffing", false);
+                }
                 fish.isStrayed = false;
                 flock.AddFishToFishListIfMissing(fish.gameObject);
                 AudioController.Instance.PlaySFX("Merge");

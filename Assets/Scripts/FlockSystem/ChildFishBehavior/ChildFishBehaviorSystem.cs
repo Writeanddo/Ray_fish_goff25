@@ -10,7 +10,7 @@ public class ChildFishBehaviorSystem : MonoBehaviour
     public float initialDispersionForce = 2f;
     public float minDistanceToMerge = 2f;
 
-    Animator anim;
+    public Animator anim;
     float speed;
     float animCycleOffset;
 
@@ -146,6 +146,12 @@ public class ChildFishBehaviorSystem : MonoBehaviour
         currentDispersionMultiplier =
             finalStray == StrayType.Soft ? softDispersionMultiplier : hardDispersionMultiplier;
         FlockManager.instance.RemoveFishFromFishListIfExists(gameObject);
+
+        // Play Puff Animation if Fish Type is Puffer
+        if(isPufferFish)
+        {
+            anim.SetBool("IsPuffing",true);
+        }
     }
     public void SoftStray()
     {
