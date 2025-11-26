@@ -52,7 +52,7 @@ MonoBehaviour:
   isAgentMother: 0
   dangerFleeSpeed: 3
   currentFleeSpeed: 2
-  smoothTurn: 20
+  smoothTurn: 10
   zoneBorderMargin: 2
   zoneBorderAvoidStrength: 1
   obstacleMask:
@@ -73,10 +73,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 880ace85aa829644287f87414f160a13, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sensorDistance: 3
-  strayedRadius: 2
+  sensorDistance: 1.5
+  strayedRadius: 1
   initialDispersionForce: 2
   minDistanceToMerge: 2
+  anim: {fileID: 0}
   mergeGuardActive: 0
   initialDispersion: 0
   isStrayed: 0
@@ -119,7 +120,7 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 73441817255317656}
   serializedVersion: 4
-  m_Mass: 0.0000001
+  m_Mass: 1
   m_Drag: 0
   m_AngularDrag: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}

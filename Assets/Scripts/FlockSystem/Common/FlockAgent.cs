@@ -5,48 +5,45 @@ using static ChildFishBehaviorSystem;
 public class FlockAgent : MonoBehaviour
 {
     [Header("Agent Settings")]
-    public bool isAgentMother = false;          // Whether this agent is the "mother" controlling the flock
-    public float dangerFleeSpeed = 2f;          // Base flee speed when reacting to danger
-    public float currentFleeSpeed = 2f;         // Current movement speed (can change due to freeze)
-    public float smoothTurn = 3f;               // How fast the agent rotates toward movement direction
+    public bool isAgentMother = false;  
+    public float dangerFleeSpeed = 2f;   
+    public float currentFleeSpeed = 2f;   
+    public float smoothTurn = 3f;             
 
-    public float zoneBorderMargin = 2f;         // Distance from zone edge to start avoidance
-    public float zoneBorderAvoidStrength = 0.002f; // Strength of border avoidance force
+    public float zoneBorderMargin = 2f;       
+    public float zoneBorderAvoidStrength = 0.002f; 
 
     
     public LayerMask obstacleMask;
     public float obstacleAvoidDistance = 2f;
     public float obstacleAvoidStrength = 1f;
 
-    private ChildFishBehaviorSystem childBehavior;  // Reference to child fish behavior (if not mother)
-    private FlockManager flockManager;              // Reference to flock manager (if mother)
-    private Vector3 moveDir = Vector3.zero;         // Current movement direction
+    private ChildFishBehaviorSystem childBehavior;
+    private FlockManager flockManager;           
+    private Vector3 moveDir = Vector3.zero;       
 
-    private bool shouldApplyDispersionForce = false; // Flag to trigger initial dispersion
-    private Vector3 dispersionVelocity = Vector3.zero; // Extra velocity applied by dispersion
-    private bool isAgentFreezed = false;            // Freeze state for mother agent
+    private bool shouldApplyDispersionForce = false;
+    private Vector3 dispersionVelocity = Vector3.zero;
+    private bool isAgentFreezed = false;      
 
-    public bool isStrayed;                          // Whether agent is strayed from flock
-    private bool isImprisoned;                      // Whether agent is imprisoned (cannot move freely)
-    private bool isJustStrayed = true;              // Flag to initialize strayed position
-    private bool isReachedToMaxRange = false;       // Tracks if strayed agent has reached max range
-    private Vector3 beginningStrayedPos;            // Position where strayed agent started
+    public bool isStrayed;           
+    private bool isImprisoned;               
+    private bool isJustStrayed = true;              
+    private bool isReachedToMaxRange = false;      
+    private Vector3 beginningStrayedPos;            
 
 
-    private bool isGuidedByCurrent = false; // Guid By Current
+    private bool isGuidedByCurrent = false;
 
     private void Start()
     {
-        // Cache components depending on agent type
+     
         if (isAgentMother) flockManager = GetComponent<FlockManager>();
         else childBehavior = GetComponent<ChildFishBehaviorSystem>();
 
         currentFleeSpeed = dangerFleeSpeed;
     }
 
-    /// <summary>
-    /// Determines whether this agent should react independently to danger or scatter
-    /// </summary>
     private bool ShouldBeIndependent()
     {
         if (isGuidedByCurrent) return false;
@@ -64,9 +61,6 @@ public class FlockAgent : MonoBehaviour
         return isStrayed && !isImprisoned;
     }
 
-    /// <summary>
-    /// Freeze mother agent's movement
-    /// </summary>
     public void FreezeFlockMother()
     {
         if (isAgentMother && !isAgentFreezed)
@@ -76,9 +70,6 @@ public class FlockAgent : MonoBehaviour
         }
     }
 
-    /// <summary>
-    /// Unfreeze mother agent
-    /// </summary>
     public void UnfreezeFlockMother()
     {
         if (isAgentMother && isAgentFreezed)
@@ -88,9 +79,6 @@ public class FlockAgent : MonoBehaviour
         }
     }
 
-    /// <summary>
-    /// Reacts to danger waves by accumulating flee vectors from all danger points
-    /// </summary>
     public void ReactToDangerWaveDynamic(List<(Vector3 position, float radius, float timer)> dangerPoints, BoxCollider zone)
     {
         if (!ShouldBeIndependent()) return;
@@ -114,18 +102,14 @@ public class FlockAgent : MonoBehaviour
             }
         }
 
-        // Add zone border avoidance to flee direction
         fleeDir += GetBorderAvoidance(zone, pos) * zoneBorderAvoidStrength;
 
-        // Add avoidance for internal obstacles
-        fleeDir += GetInternalObstacleAvoidance();
-
+        Vector3 obstacleAvoid = GetInternalObstacleAvoidance();
+        fleeDir += obstacleAvoid * 3f;
         UpdateMoveDirection(fleeDir);
     }
 
-    /// <summary>
-    /// Reacts to scatter waves, similar to danger waves but may trigger mother to stray all fish
-    /// </summary>
+
     public void ReactToScatterWaveDynamic(List<(Vector3 position, float radius, float timer)> scatterPoints, BoxCollider zone)
     {
         if (!ShouldBeIndependent()) return;
@@ -149,23 +133,26 @@ public class FlockAgent : MonoBehaviour
             }
         }
 
-        // Add zone border avoidance to flee direction
+
         fleeDir += GetBorderAvoidance(zone, pos) * zoneBorderAvoidStrength;
 
-        // Add avoidance for internal obstacles
-        fleeDir += GetInternalObstacleAvoidance();
 
+        Vector3 obstacleAvoid = GetInternalObstacleAvoidance();
+        fleeDir += obstacleAvoid * 3f;
         UpdateMoveDirection(fleeDir);
     }
 
-    /// <summary>
-    /// Updates move direction considering flee vectors and merging behavior
-    /// </summary>
+
     private void UpdateMoveDirection(Vector3 fleeDir)
     {
         if (fleeDir != Vector3.zero)
             moveDir = Vector3.Lerp(moveDir, fleeDir.normalized, Time.deltaTime * smoothTurn);
 
+        Vector3 obstacleAvoid = GetInternalObstacleAvoidance();
+        if (obstacleAvoid != Vector3.zero)
+            moveDir = Vector3.Lerp(moveDir, obstacleAvoid.normalized, Time.deltaTime * smoothTurn * 2f);
+
+    
         if (!isAgentMother && childBehavior != null && childBehavior.isStrayed)
             moveDir = Vector3.Lerp(moveDir, Vector3.zero, Time.deltaTime);
     }
@@ -188,9 +175,7 @@ public class FlockAgent : MonoBehaviour
         MoveAndRotate(currentMoveDir, currentSpeed);
     }
 
-    /// <summary>
-    /// Apply initial dispersion force when agent just strays
-    /// </summary>
+
     private void ApplyDispersionForce()
     {
         if (!shouldApplyDispersionForce || childBehavior == null)
@@ -201,7 +186,7 @@ public class FlockAgent : MonoBehaviour
         Vector3 rnd = Random.insideUnitSphere; rnd.y = 0f;
         Vector3 dispersionDir = (away + rnd).normalized;
 
-        // Use multiplier already computed by Stray()
+
         dispersionVelocity = dispersionDir * (childBehavior.initialDispersionForce * childBehavior.currentDispersionMultiplier);
         moveDir = dispersionDir;
 
@@ -209,9 +194,6 @@ public class FlockAgent : MonoBehaviour
     }
 
 
-    /// <summary>
-    /// Track initial strayed position and mark when max range reached
-    /// </summary>
     private void HandleStrayedTracking()
     {
         if (!isStrayed || !isJustStrayed) return;
@@ -224,9 +206,6 @@ public class FlockAgent : MonoBehaviour
             isReachedToMaxRange = false;
     }
 
-    /// <summary>
-    /// Moves the agent and rotates it smoothly toward movement direction
-    /// </summary>
     private void MoveAndRotate(Vector3 dir, float speed)
     {
         Vector3 pos = transform.position + (dir * speed * Time.deltaTime);
@@ -241,9 +220,7 @@ public class FlockAgent : MonoBehaviour
         }
     }
 
-    /// <summary>
-    /// Calculates a vector to avoid the edges of the zone
-    /// </summary>
+
     private Vector3 GetBorderAvoidance(BoxCollider zone, Vector3 pos)
     {
         Vector3 center = zone.bounds.center;
@@ -272,34 +249,55 @@ public class FlockAgent : MonoBehaviour
         if (distBack < zoneBorderMargin)
             avoid += Vector3.back * Mathf.Exp(-(distBack / zoneBorderMargin) * 3f);
 
-        // Force XZ only — no vertical steering
         avoid.y = 0f;
 
         return avoid == Vector3.zero ? Vector3.zero : avoid.normalized;
     }
 
 
-    // Cast a ray forward to detect obstacles inside the pool
-    // If an obstacle is close, reflect movement direction away from it
     private Vector3 GetInternalObstacleAvoidance()
     {
-        if (Physics.Raycast(transform.position, transform.forward, out var hit, obstacleAvoidDistance, obstacleMask))
+        Vector3 avoid = Vector3.zero;
+        Vector3 pos = transform.position;
+
+        Vector3[] directions = new Vector3[]
         {
-            Vector3 reflect = Vector3.Reflect(transform.forward, hit.normal);
+        transform.forward,
+        (transform.forward + transform.right).normalized,
+        (transform.forward - transform.right).normalized,
+        (transform.forward + transform.right * 0.5f).normalized,
+        (transform.forward - transform.right * 0.5f).normalized
+        };
 
-            // Force XZ only
-            reflect.y = 0f;
-
-            return reflect.normalized * obstacleAvoidStrength;
+        foreach (var dir in directions)
+        {
+            if (Physics.Raycast(pos, dir, out RaycastHit hit, obstacleAvoidDistance, obstacleMask))
+            {
+                Vector3 reflect = Vector3.Reflect(dir, hit.normal);
+                reflect.y = 0f;
+                avoid += reflect.normalized;
+            }
         }
 
-        return Vector3.zero;
+   
+        Collider[] obstacles = Physics.OverlapSphere(pos, obstacleAvoidDistance, obstacleMask);
+        foreach (var obs in obstacles)
+        {
+            Vector3 away = (pos - obs.ClosestPoint(pos)).normalized;
+            away.y = 0f;
+            avoid += away;
+        }
+
+    
+        if (shouldApplyDispersionForce || dispersionVelocity.sqrMagnitude > 0.001f)
+        {
+            avoid += dispersionVelocity.normalized * 0.5f;
+        }
+
+        return avoid == Vector3.zero ? Vector3.zero : avoid.normalized * obstacleAvoidStrength;
     }
 
 
-    /// <summary>
-    /// Enters the guided movement state (overrides normal flock/danger behavior)
-    /// </summary>
     public void EnterGuidedFlow()
     {
         if (flockManager != null && isAgentMother) {
@@ -308,17 +306,12 @@ public class FlockAgent : MonoBehaviour
         isGuidedByCurrent = true;
     }
 
-    /// <summary>
-    /// Exits the guided movement state and restores normal behavior
-    /// </summary>
+
     public void ExitGuidedFlow()
     {
         isGuidedByCurrent = false;
     }
 
-    /// <summary>
-    /// Checks the current strayed status directly from the underlying behavior system.
-    /// </summary>
     public bool GetStrayedStatus()
     {
 
@@ -331,9 +324,6 @@ public class FlockAgent : MonoBehaviour
         return false;
     }
 
-    /// <summary>
-    /// Clamps agent's position within the bounds of the zone
-    /// </summary>
     private Vector3 ClampToZone(Vector3 pos)
     {
         var zone = FlockAreaManager.Instance.zone;
