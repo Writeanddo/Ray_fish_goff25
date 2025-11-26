@@ -326,7 +326,7 @@ public class FlockAgent : MonoBehaviour
 
         if (childBehavior != null)
         {
-            return childBehavior.isStrayed && !isImprisoned;
+            return childBehavior.isStrayed && !isImprisoned && !childBehavior.isPufferFish;
         }
         return false;
     }
