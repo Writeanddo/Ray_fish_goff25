@@ -8,8 +8,10 @@ public class FlockManager : MonoBehaviour
     [Header("Fish Spawn Settings")]
     public GameObject normalFishPrefab;
     public GameObject pufferFishPrefab;
+    public GameObject lightFishPrefab;
 
     public int pufferChildFishesToSpawnCount = 1;
+    public int lightChildFishesToSpwanCount = 0;
     public int normalChildFishesToSpwanCount = 3;
     public int currentChildFishCount = 0;
     public Vector3 flockBounds = new Vector3(0.2f, 0.2f, 0.2f);
@@ -62,9 +64,10 @@ public class FlockManager : MonoBehaviour
     {
         allFishes = new List<GameObject>();
 
-        int totalToSpawn = normalChildFishesToSpwanCount + pufferChildFishesToSpawnCount;
+        int totalToSpawn = normalChildFishesToSpwanCount + pufferChildFishesToSpawnCount + lightChildFishesToSpwanCount;
         int spawnedNormal = 0;
         int spawnedPuffer = 0;
+        int spawnedLight = 0;
 
         for (int i = 0; i < totalToSpawn; i++)
         {
@@ -80,6 +83,11 @@ public class FlockManager : MonoBehaviour
             {
                 prefabToSpawn = normalFishPrefab; 
                 spawnedNormal++;
+            }
+            else if (spawnedLight < lightChildFishesToSpwanCount)
+            {
+                prefabToSpawn = lightFishPrefab;
+                spawnedLight++;
             }
             else
             {
