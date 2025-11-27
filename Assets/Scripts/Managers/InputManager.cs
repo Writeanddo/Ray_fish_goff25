@@ -25,7 +25,7 @@ public class InputManager : MonoBehaviour
 
             if (Physics.Raycast(ray, out RaycastHit hit, 100f, LayerMask.GetMask("FlockCoordinator")))
             {
-                EventManager.Instance?.TriggerDangerWave(hit.point, 2f, 1f, 0.5f);
+                EventManager.Instance?.TriggerDangerWave(hit.point, 3f, 1f, 0.1f);
             }
         }
     }
@@ -39,7 +39,7 @@ public class InputManager : MonoBehaviour
 
             if (Physics.Raycast(ray, out RaycastHit hit, 100f, LayerMask.GetMask("FlockCoordinator")))
             {
-                EventManager.Instance?.TriggerScatterWave(hit.point, 2f, 1f, 0.5f);
+                EventManager.Instance?.TriggerScatterWave(hit.point, 4f, 1f, 0.1f);
             }
         }
     }

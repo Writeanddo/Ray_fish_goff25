@@ -10,7 +10,7 @@ public class ChildFishBehaviorSystem : MonoBehaviour
     public float initialDispersionForce = 2f;
     public float minDistanceToMerge = 2f;
 
-    Animator anim;
+    public Animator anim;
     float speed;
     float animCycleOffset;
 
@@ -27,6 +27,7 @@ public class ChildFishBehaviorSystem : MonoBehaviour
     FleeBehaviour flee;
     StrayMergeBehavior strayMerge;
     ObstacleAvoidanceBehavior obstacleAvoidance;
+    public float turnScalar = 80f;
 
     // Stray Configs
     public enum StrayType
@@ -75,10 +76,13 @@ public class ChildFishBehaviorSystem : MonoBehaviour
         var flock = FlockManager.instance;
 
         // --- 1) Obstacle Avoidance ---
-        if (obstacleAvoidance.CheckAvoidance(transform, out Vector3 avoidDir))
+        if (obstacleAvoidance.CheckAvoidance(transform, out Vector3 avoidDir, out float maxMove))
         {
             RotateTowards(avoidDir);
-            transform.Translate(Vector3.forward * speed * Time.deltaTime);
+            // clamp actual move to safe distance (avoid overshoot)
+            float moveAmount = Mathf.Min(speed * Time.deltaTime * 0.5f, maxMove);
+            if (moveAmount > 0f)
+                transform.Translate(Vector3.forward * moveAmount);
             return;
         }
 
@@ -86,8 +90,19 @@ public class ChildFishBehaviorSystem : MonoBehaviour
         bool fleeing = flee.CheckFleeing(this, out Vector3 fleeDir);
         if (fleeing)
         {
+            // If fleeing direction leads towards obstacle, prefer avoidance first
+            if (obstacleAvoidance.CheckAvoidance(transform, out Vector3 preAvoidDir, out float preMax))
+            {
+                RotateTowards(preAvoidDir);
+                float moveAmount = Mathf.Min(speed * Time.deltaTime * 0.6f, preMax);
+                if (moveAmount > 0f)
+                    transform.Translate(Vector3.forward * moveAmount);
+                return;
+            }
+
             RotateTowards(fleeDir);
-            transform.Translate(Vector3.forward * speed * Time.deltaTime);
+            float fleeMove = Mathf.Min(speed * Time.deltaTime * 0.7f, Mathf.Max(0.01f, sensorDistance * 0.5f));
+            transform.Translate(Vector3.forward * fleeMove);
             return;
         }
 
@@ -102,16 +117,19 @@ public class ChildFishBehaviorSystem : MonoBehaviour
     }
 
 
+
+
     public void RotateTowards(Vector3 dir)
     {
         if (dir == Vector3.zero) return;
 
-        transform.rotation = Quaternion.Slerp(
-            transform.rotation,
-            Quaternion.LookRotation(dir),
-            FlockManager.instance.rotationSpeed * Time.deltaTime
-        );
+        Quaternion target = Quaternion.LookRotation(dir, Vector3.up);
+        // limit rotation speed per frame to avoid huge instant turns causing weird probes
+        float maxAnglePerSec = FlockManager.instance.rotationSpeed * turnScalar; // tune this scalar as needed
+        float maxAngleThisFrame = maxAnglePerSec * Time.deltaTime;
+        transform.rotation = Quaternion.RotateTowards(transform.rotation, target, maxAngleThisFrame);
     }
+
 
     // Exposed to FlockingBehaviour
     public float GetSpeed() => speed;
@@ -146,6 +164,12 @@ public class ChildFishBehaviorSystem : MonoBehaviour
         currentDispersionMultiplier =
             finalStray == StrayType.Soft ? softDispersionMultiplier : hardDispersionMultiplier;
         FlockManager.instance.RemoveFishFromFishListIfExists(gameObject);
+
+        // Play Puff Animation if Fish Type is Puffer
+        if(isPufferFish)
+        {
+            anim.SetBool("IsPuffing",true);
+        }
     }
     public void SoftStray()
     {

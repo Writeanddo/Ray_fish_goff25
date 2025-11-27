@@ -8,10 +8,9 @@ public class PrisonButton : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        FlockManager flockManager = other.GetComponent<FlockManager>();
-        if (flockManager == null) return;
-
-
+        FlockAgent flockAgent = other.GetComponent<FlockAgent>();
+        if (flockAgent == null) return;
+        if (!flockAgent.isAgentMother && !flockAgent.isStrayed) return;
         if (prison != null && prison.isPrisonLocked)
         {
 

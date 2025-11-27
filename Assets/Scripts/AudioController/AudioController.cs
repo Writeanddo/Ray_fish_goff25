@@ -70,7 +70,7 @@ public class AudioController : MonoBehaviour
         AudioClip clip = data.clips[0];
         bgmSource.clip = clip;
         bgmSource.loop = true;
-        bgmSource.volume = data.volume;
+        bgmSource.volume = 0f;
 
         StartCoroutine(CrossfadeBGM());
     }
@@ -85,11 +85,11 @@ public class AudioController : MonoBehaviour
         while (t < fadeTime)
         {
             t += Time.deltaTime;
-            bgmSource.volume = Mathf.Lerp(startVol, 1f, t / fadeTime);
+            bgmSource.volume = Mathf.Lerp(startVol, 0.35f, t / fadeTime);
             yield return null;
         }
 
-        bgmSource.volume = 1f;
+        bgmSource.volume = 0.35f;
     }
 
     public void PlayPush()
