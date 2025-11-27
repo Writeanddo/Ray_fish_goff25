@@ -9,39 +9,45 @@ public class FleeBehaviour
         flock = flockManager;
     }
 
-    // Check fleeing conditions and return whether fish is fleeing + desired direction
     public bool CheckFleeing(ChildFishBehaviorSystem fish, out Vector3 desiredDir)
     {
         desiredDir = Vector3.zero;
 
-        Bounds bounds = new Bounds(flock.transform.position, flock.flockBounds * 2f);
-
-        // 1) Hard out-of-bounds (fish fully crossed the border)
-        if (!bounds.Contains(fish.transform.position))
+        Bounds outer = new Bounds(flock.transform.position, flock.flockBounds * 2f);
+        if (!outer.Contains(fish.transform.position))
         {
             desiredDir = (flock.transform.position - fish.transform.position).normalized;
             return true;
         }
 
-        // 2) Soft pressure near border (fish getting too close)
-        float borderPadding = 1.5f;
-        Bounds innerBounds = new Bounds(flock.transform.position, flock.flockBounds * 2f - Vector3.one * borderPadding);
-
-        if (!innerBounds.Contains(fish.transform.position))
+        float padding = 1.2f;
+        Bounds inner = new Bounds(flock.transform.position, flock.flockBounds * 2f - Vector3.one * padding);
+        if (!inner.Contains(fish.transform.position))
         {
             desiredDir = (flock.transform.position - fish.transform.position).normalized;
             return true;
         }
 
-        // 3) Obstacle raycast
-        if (Physics.Raycast(fish.transform.position, fish.transform.forward, out RaycastHit hit, fish.sensorDistance))
+        // wide sensor (prevents side collision when fleeing)
+        Vector3 pos = fish.transform.position;
+        Vector3[] dirs =
         {
-            Debug.DrawRay(fish.transform.position, fish.transform.forward * fish.sensorDistance, Color.red);
-            desiredDir = Vector3.Reflect(fish.transform.forward, hit.normal);
-            return true;
+            fish.transform.forward,
+            (fish.transform.forward + fish.transform.right*0.6f).normalized,
+            (fish.transform.forward - fish.transform.right*0.6f).normalized
+        };
+
+        foreach (var d in dirs)
+        {
+            if (Physics.Raycast(pos, d, out RaycastHit hit, fish.sensorDistance, fish.obstacleMask))
+            {
+                Vector3 reflect = Vector3.Reflect(d, hit.normal);
+                reflect.y = 0;
+                desiredDir = reflect.normalized;
+                return true;
+            }
         }
 
         return false;
     }
-
 }
