@@ -6,6 +6,7 @@ public class LevelDesignViews : MonoBehaviour
     public Transform cameraTransformSection1;
     public Transform cameraTransformSection2;
     public Transform cameraTransformSection3;
+    public Transform cameraTransformSection4;
 
 
     private void OnDrawGizmos()
@@ -13,6 +14,7 @@ public class LevelDesignViews : MonoBehaviour
         DrawGizmo(cameraTransformSection1, "1");
         DrawGizmo(cameraTransformSection2, "2");
         DrawGizmo(cameraTransformSection3, "3");
+        DrawGizmo(cameraTransformSection4, "4");
     }
 
     private void DrawGizmo(Transform t, string label)

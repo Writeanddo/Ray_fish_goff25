@@ -22,7 +22,7 @@ public class CameraMoveTrigger : MonoBehaviour
 
     public enum SectionNumber
     {
-        One, Two, Three
+        One, Two, Three,Four
     }
 
     private System.Collections.IEnumerator MoveCamera()
@@ -47,6 +47,9 @@ public class CameraMoveTrigger : MonoBehaviour
                 break;
             case SectionNumber.Three:
                 targetTransform = levelDesignViews.cameraTransformSection3;
+                break;
+            case SectionNumber.Four:
+                targetTransform = levelDesignViews.cameraTransformSection4;
                 break;
             case SectionNumber.One:
             default:

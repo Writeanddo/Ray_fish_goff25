@@ -24,6 +24,8 @@ public class LevelDesignViewsEditor : Editor
 
 
         DrawSectionControl("Section 3", ref script.cameraTransformSection3, script);
+
+        DrawSectionControl("Section 4", ref script.cameraTransformSection4, script);
     }
 
 
