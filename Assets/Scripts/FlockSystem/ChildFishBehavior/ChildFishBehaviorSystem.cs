@@ -10,7 +10,15 @@ public class ChildFishBehaviorSystem : MonoBehaviour
     public float initialDispersionForce = 2f;
     public float minDistanceToMerge = 2f;
 
-    public Animator anim;
+    // Timer fields for detecting long-distance stray
+    [Header("Stray Timer Settings")]
+    public float strayCheckDuration = 3f;   // seconds required to trigger soft stray
+    public float distanceTimer = 0f;
+    public float distanceFromMotherToStray = 6f;
+    // Reference to mother
+    public Transform motherTransform;
+
+    public Animator anim; 
     float speed;
     float animCycleOffset;
 
@@ -63,10 +71,15 @@ public class ChildFishBehaviorSystem : MonoBehaviour
         strayMerge = new StrayMergeBehavior(flock);
         obstacleAvoidance = new ObstacleAvoidanceBehavior(sensorDistance, obstacleMask);
 
+        motherTransform = flock.transform;   // assuming flockManager is on the mother fish
+
     }
+
 
     void Update()
     {
+        CheckStrayFromMother();
+
         if (isStrayed)
         {
             strayMerge.CheckMergeBack(this);
@@ -117,7 +130,32 @@ public class ChildFishBehaviorSystem : MonoBehaviour
     }
 
 
+    public void CheckStrayFromMother()
+    {
+        if (motherTransform == null || isStrayed) return;
 
+        // Distance to mother
+        float dist = Vector3.Distance(transform.position, motherTransform.position);
+
+        // If distance exceeds the allowed radius, accumulate time
+        if (dist > distanceFromMotherToStray)
+        {
+            // Increase timer
+            distanceTimer += Time.deltaTime;
+
+            // If the fish has been too far for long enough => soft stray
+            if (distanceTimer >= strayCheckDuration)
+            {
+                SoftStray();  // triggers gentle stray separation
+                distanceTimer = 0f; // reset so it doesn't spam
+            }
+        }
+        else
+        {
+            // If fish comes back closer before timer finishes, reset
+            distanceTimer = 0f;
+        }
+    }
 
     public void RotateTowards(Vector3 dir)
     {
