@@ -13,7 +13,7 @@ public class PrisonHandler : MonoBehaviour
     [Header("Door Settings")]
     public Vector3 openOffset = new Vector3(0f, -0.65f, 0f);
     public float openDuration = 0.5f;
-
+    public GameObject prisonCollider;
     private Vector3 initialPos;
     private bool isOpening = false;
 
@@ -35,7 +35,7 @@ public class PrisonHandler : MonoBehaviour
 
         Vector3 startPos = initialPos;
         Vector3 targetPos = initialPos + openOffset;
-
+        prisonCollider.SetActive(false);
         float t = 0f;
         while (t < 1f)
         {

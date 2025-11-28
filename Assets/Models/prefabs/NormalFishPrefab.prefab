@@ -11,8 +11,8 @@ GameObject:
   - component: {fileID: 7431261421771636173}
   - component: {fileID: -1797522429273434145}
   - component: {fileID: -6938738264580800122}
-  - component: {fileID: 4222273684720668404}
   - component: {fileID: 6269739712380199841}
+  - component: {fileID: 8928700352027584780}
   m_Layer: 0
   m_Name: NormalFishPrefab
   m_TagString: Untagged
@@ -51,14 +51,14 @@ MonoBehaviour:
   isAgentMother: 0
   dangerFleeSpeed: 3
   currentFleeSpeed: 2
-  smoothTurn: 10
-  zoneBorderMargin: 2
+  smoothTurn: 20
+  zoneBorderMargin: 0.5
   zoneBorderAvoidStrength: 1
   obstacleMask:
     serializedVersion: 2
     m_Bits: 64
-  obstacleAvoidDistance: 2
-  obstacleAvoidStrength: 1
+  obstacleAvoidDistance: 0.2
+  obstacleAvoidStrength: 5
   isStrayed: 0
 --- !u!114 &-6938738264580800122
 MonoBehaviour:
@@ -72,25 +72,49 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 880ace85aa829644287f87414f160a13, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sensorDistance: 1.5
+  sensorDistance: 1
   strayedRadius: 1
-  initialDispersionForce: 2
-  minDistanceToMerge: 2
+  initialDispersionForce: 1.2
+  minDistanceToMerge: 1
   anim: {fileID: 0}
   mergeGuardActive: 0
   initialDispersion: 0
   isStrayed: 0
   isImprisoned: 0
   isPufferFish: 0
+  turnScalar: 100
   strayType: 1
   forceSoftStray: 0
   softDispersionMultiplier: -1
-  hardDispersionMultiplier: 1
+  hardDispersionMultiplier: 0.5
   currentDispersionMultiplier: 1
   obstacleMask:
     serializedVersion: 2
     m_Bits: 64
---- !u!54 &4222273684720668404
+--- !u!136 &6269739712380199841
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 73441817255317656}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 5.742223
+  m_Height: 24.495558
+  m_Direction: 2
+  m_Center: {x: 0.22524856, y: 1.8308944, z: 1.4339402}
+--- !u!54 &8928700352027584780
 Rigidbody:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -117,29 +141,6 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 1
---- !u!136 &6269739712380199841
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 73441817255317656}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 2.6987064
-  m_Height: 24.495558
-  m_Direction: 2
-  m_Center: {x: -0.3602546, y: -0.627119, z: 1.4339402}
 --- !u!1 &7830299461109922514
 GameObject:
   m_ObjectHideFlags: 0

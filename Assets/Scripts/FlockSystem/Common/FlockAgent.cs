@@ -153,7 +153,7 @@ public class FlockAgent : MonoBehaviour
             moveDir = Vector3.Lerp(moveDir, obstacleAvoid.normalized, Time.deltaTime * smoothTurn * 2f);
 
     
-        if (!isAgentMother && childBehavior != null && childBehavior.isStrayed)
+       // if (!isAgentMother && childBehavior != null && childBehavior.isStrayed)
             moveDir = Vector3.Lerp(moveDir, Vector3.zero, Time.deltaTime);
     }
 

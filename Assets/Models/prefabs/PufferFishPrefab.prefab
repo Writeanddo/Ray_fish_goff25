@@ -11,9 +11,9 @@ GameObject:
   - component: {fileID: 7431261421771636173}
   - component: {fileID: -1797522429273434145}
   - component: {fileID: -6938738264580800122}
-  - component: {fileID: 7599618465204290227}
-  - component: {fileID: 4222273684720668404}
   - component: {fileID: 4829775050446566120}
+  - component: {fileID: 4973005080898073026}
+  - component: {fileID: 7785250782969278811}
   m_Layer: 0
   m_Name: PufferFishPrefab
   m_TagString: Untagged
@@ -50,15 +50,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   isAgentMother: 0
-  dangerFleeSpeed: 3
+  dangerFleeSpeed: 2
   currentFleeSpeed: 2
-  smoothTurn: 10
-  zoneBorderMargin: 2
-  zoneBorderAvoidStrength: 1
+  smoothTurn: 20
+  zoneBorderMargin: 0.5
+  zoneBorderAvoidStrength: 2
   obstacleMask:
     serializedVersion: 2
     m_Bits: 64
-  obstacleAvoidDistance: 2
+  obstacleAvoidDistance: 0.5
   obstacleAvoidStrength: 1
   isStrayed: 0
 --- !u!114 &-6938738264580800122
@@ -73,72 +73,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 880ace85aa829644287f87414f160a13, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sensorDistance: 1.5
+  sensorDistance: 1
   strayedRadius: 1
-  initialDispersionForce: 2
-  minDistanceToMerge: 2
+  initialDispersionForce: 1
+  minDistanceToMerge: 1
   anim: {fileID: 0}
   mergeGuardActive: 0
   initialDispersion: 0
   isStrayed: 0
   isImprisoned: 0
   isPufferFish: 1
+  turnScalar: 100
   strayType: 0
   forceSoftStray: 0
   softDispersionMultiplier: -1
-  hardDispersionMultiplier: 1
+  hardDispersionMultiplier: 0.5
   currentDispersionMultiplier: 1
   obstacleMask:
     serializedVersion: 2
     m_Bits: 64
---- !u!135 &7599618465204290227
-SphereCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 73441817255317656}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Radius: 7.6230826
-  m_Center: {x: 0, y: 0, z: 0.52556545}
---- !u!54 &4222273684720668404
-Rigidbody:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 73441817255317656}
-  serializedVersion: 4
-  m_Mass: 1
-  m_Drag: 0
-  m_AngularDrag: 0.05
-  m_CenterOfMass: {x: 0, y: 0, z: 0}
-  m_InertiaTensor: {x: 1, y: 1, z: 1}
-  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ImplicitCom: 0
-  m_ImplicitTensor: 0
-  m_UseGravity: 0
-  m_IsKinematic: 0
-  m_Interpolate: 0
-  m_Constraints: 0
-  m_CollisionDetection: 1
 --- !u!95 &4829775050446566120
 Animator:
   serializedVersion: 7
@@ -161,6 +114,56 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!136 &4973005080898073026
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 73441817255317656}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 5.78
+  m_Height: 31.874338
+  m_Direction: 2
+  m_Center: {x: 0, y: 0, z: -1.2148366}
+--- !u!54 &7785250782969278811
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 73441817255317656}
+  serializedVersion: 4
+  m_Mass: 1
+  m_Drag: 0
+  m_AngularDrag: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 0
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
 --- !u!1 &938120199464806389
 GameObject:
   m_ObjectHideFlags: 0
