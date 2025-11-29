@@ -12204,9 +12204,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   textMesh: {fileID: 744060868}
   requiredFish: 7
-  closedMaterial: {fileID: 2100000, guid: f1e5bd00e35e36d468862010b306bd61, type: 2}
-  openMaterial: {fileID: 2100000, guid: 160238d368f42b84fbbd518a0eb6bcbc, type: 2}
+  gateType: 0
   isGateClosed: 0
+  openingDuration: 1
+  gateCollider: {fileID: 0}
 --- !u!1001 &844696764
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -23917,6 +23918,8 @@ MonoBehaviour:
   isPrisonLocked: 1
   prisoners:
   - {fileID: 7431261420593283063}
+  openOffset: {x: 0, y: -0.65, z: 0}
+  openDuration: 0.5
 --- !u!1001 &1330411064
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -34482,11 +34485,13 @@ MonoBehaviour:
   strayedRadius: 2
   initialDispersionForce: 3
   minDistanceToMerge: 2
+  anim: {fileID: 0}
   mergeGuardActive: 0
   initialDispersion: 0
   isStrayed: 1
   isImprisoned: 1
   isPufferFish: 0
+  turnScalar: 80
   strayType: 1
   forceSoftStray: 0
   softDispersionMultiplier: 0.3
