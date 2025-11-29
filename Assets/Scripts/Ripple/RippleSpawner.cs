@@ -15,7 +15,7 @@
             if (EventManager.Instance != null)
             {
                 EventManager.Instance.OnDangerWaveTriggered += SpawnRippleAtLocation;
-               // EventManager.Instance.OnScatterWaveTriggered += GetScatterPointFromInputEventAndAddToList;
+                EventManager.Instance.OnScatterWaveTriggered += SpawnRippleAtLocation;
             }
         }
 
