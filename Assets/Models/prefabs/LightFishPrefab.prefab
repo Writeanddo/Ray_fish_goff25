@@ -59,7 +59,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 64
   obstacleAvoidDistance: 0.2
-  obstacleAvoidStrength: 5
+  obstacleAvoidStrength: 0.5
   isStrayed: 0
 --- !u!114 &-6938738264580800122
 MonoBehaviour:
@@ -73,20 +73,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 880ace85aa829644287f87414f160a13, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sensorDistance: 1
+  sensorDistance: 0.3
   strayedRadius: 1
-  initialDispersionForce: 1.2
+  initialDispersionForce: 0.5
   minDistanceToMerge: 1
+  strayCheckDuration: 3
+  distanceTimer: 0
+  distanceFromMotherToStray: 5
+  motherTransform: {fileID: 0}
   anim: {fileID: 0}
   mergeGuardActive: 0
   initialDispersion: 0
   isStrayed: 0
   isImprisoned: 0
   isPufferFish: 0
-  turnScalar: 100
+  turnScalar: 120
   strayType: 1
   forceSoftStray: 0
-  softDispersionMultiplier: -1
+  softDispersionMultiplier: 0
   hardDispersionMultiplier: 0.5
   currentDispersionMultiplier: 1
   obstacleMask:

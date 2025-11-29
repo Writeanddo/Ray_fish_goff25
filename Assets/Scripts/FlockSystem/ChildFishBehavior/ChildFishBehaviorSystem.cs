@@ -69,7 +69,7 @@ public class ChildFishBehaviorSystem : MonoBehaviour
         flocking = new FlockingBehaviour(flock);
         flee = new FleeBehaviour(flock);
         strayMerge = new StrayMergeBehavior(flock);
-        obstacleAvoidance = new ObstacleAvoidanceBehavior(sensorDistance, obstacleMask);
+        obstacleAvoidance = new ObstacleAvoidanceBehavior(sensorDistance, obstacleMask,motherTransform);
 
         motherTransform = flock.transform;   // assuming flockManager is on the mother fish
 
@@ -88,14 +88,18 @@ public class ChildFishBehaviorSystem : MonoBehaviour
 
         var flock = FlockManager.instance;
 
-        // --- 1) Obstacle Avoidance ---
+        // --- 1) Strict Obstacle Avoidance ---
         if (obstacleAvoidance.CheckAvoidance(transform, out Vector3 avoidDir, out float maxMove))
         {
             RotateTowards(avoidDir);
-            // clamp actual move to safe distance (avoid overshoot)
-            float moveAmount = Mathf.Min(speed * Time.deltaTime * 0.5f, maxMove);
+
+            // CRITICAL: Strictly respect maxMove to prevent wall penetration
+            float moveAmount = Mathf.Min(speed * Time.deltaTime, maxMove);
             if (moveAmount > 0f)
+            {
                 transform.Translate(Vector3.forward * moveAmount);
+            }
+            // If moveAmount is 0, fish will only rotate without moving forward
             return;
         }
 
@@ -103,18 +107,18 @@ public class ChildFishBehaviorSystem : MonoBehaviour
         bool fleeing = flee.CheckFleeing(this, out Vector3 fleeDir);
         if (fleeing)
         {
-            // If fleeing direction leads towards obstacle, prefer avoidance first
+            // Even when fleeing, check obstacles first
             if (obstacleAvoidance.CheckAvoidance(transform, out Vector3 preAvoidDir, out float preMax))
             {
                 RotateTowards(preAvoidDir);
-                float moveAmount = Mathf.Min(speed * Time.deltaTime * 0.6f, preMax);
+                float moveAmount = Mathf.Min(speed * Time.deltaTime * 0.8f, preMax);
                 if (moveAmount > 0f)
                     transform.Translate(Vector3.forward * moveAmount);
                 return;
             }
 
             RotateTowards(fleeDir);
-            float fleeMove = Mathf.Min(speed * Time.deltaTime * 0.7f, Mathf.Max(0.01f, sensorDistance * 0.5f));
+            float fleeMove = Mathf.Min(speed * Time.deltaTime * 0.8f, sensorDistance * 0.3f);
             transform.Translate(Vector3.forward * fleeMove);
             return;
         }
@@ -126,7 +130,9 @@ public class ChildFishBehaviorSystem : MonoBehaviour
         if (Random.value < 0.1f)
             speed = Random.Range(flock.minSpeed, flock.maxSpeed);
 
-        transform.Translate(Vector3.forward * speed * Time.deltaTime);
+        // Normal movement with obstacle check
+        float normalMove = speed * Time.deltaTime;
+        transform.Translate(Vector3.forward * normalMove);
     }
 
 
