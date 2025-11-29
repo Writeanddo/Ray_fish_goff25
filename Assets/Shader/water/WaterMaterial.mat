@@ -39,8 +39,8 @@ Material:
     m_Ints: []
     m_Floats:
     - _FoamAmount: 2.07
-    - _FoamCutOff: 0.91
-    - _FoamScale: 84.9
+    - _FoamCutOff: 4.12
+    - _FoamScale: 245
     - _FoamSpeed: 1.2
     - _QueueControl: 0
     - _QueueOffset: 0
