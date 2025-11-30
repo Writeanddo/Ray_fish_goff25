@@ -49,9 +49,9 @@ Material:
     - _RefractionStrenght: 0.098
     - _waterDepth: 2.65
     m_Colors:
-    - _DeepWater: {r: 0, g: 0.812233, b: 1, a: 0.13333334}
+    - _DeepWater: {r: 0, g: 0.8117647, b: 1, a: 0.13333334}
     - _FoamColor: {r: 0.8074048, g: 0.9056604, b: 0.9008033, a: 1}
-    - _SurfaceWater: {r: 0, g: 1, b: 0.8676088, a: 0.16862746}
+    - _SurfaceWater: {r: 0, g: 1, b: 0.8666667, a: 0.16862746}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
 --- !u!114 &1442376146006838081
