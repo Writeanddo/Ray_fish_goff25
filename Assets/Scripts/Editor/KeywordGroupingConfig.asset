@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 75869f35de2a6d54fb6c4062e9f36290, type: 3}
+  m_Name: KeywordGroupingConfig
+  m_EditorClassIdentifier: 
+  entries:
+  - keyword: Rock
+    parentName: ----Rocks---
+  - keyword: Light
+    parentName: ----Lights----
+  - keyword: Gate
+    parentName: ----Doors----
+  - keyword: Fish
+    parentName: ----Fishes----
+  - keyword: Foliage
+    parentName: ----Foliages----
+  - keyword: rpgpp
+    parentName: ----terrains----
+  - keyword: Cliff
+    parentName: ----Rocks---
