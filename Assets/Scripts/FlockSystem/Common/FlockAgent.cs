@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using static ChildFishBehaviorSystem;
 
 public class FlockAgent : MonoBehaviour
@@ -35,6 +36,9 @@ public class FlockAgent : MonoBehaviour
 
     private bool isGuidedByCurrent = false;
 
+
+    [Header("Agent Animation Settings")]
+    public Animator anim;
     private void Start()
     {
      
@@ -94,6 +98,8 @@ public class FlockAgent : MonoBehaviour
 
             if (dist < dp.radius)
             {
+
+
                 if (isAgentFreezed) UnfreezeFlockMother();
 
                 Vector3 away = (flatPos - flatDanger).normalized;
@@ -125,6 +131,7 @@ public class FlockAgent : MonoBehaviour
 
             if (dist < sp.radius)
             {
+
                 Vector3 away = (flatPos - flatScatter).normalized;
                 float intensity = Mathf.Lerp(1f, 0f, dist / sp.radius);
                 fleeDir += away * intensity;
@@ -153,8 +160,12 @@ public class FlockAgent : MonoBehaviour
             moveDir = Vector3.Lerp(moveDir, obstacleAvoid.normalized, Time.deltaTime * smoothTurn * 2f);
 
     
-       // if (!isAgentMother && childBehavior != null && childBehavior.isStrayed)
+     
             moveDir = Vector3.Lerp(moveDir, Vector3.zero, Time.deltaTime);
+            if( anim != null)
+            {
+            anim.SetFloat("Speed", moveDir.sqrMagnitude);
+            }
     }
 
     private void Update()
@@ -173,6 +184,7 @@ public class FlockAgent : MonoBehaviour
 
         HandleStrayedTracking();
         MoveAndRotate(currentMoveDir, currentSpeed);
+        Debug.Log("currenMovDir: " + currentMoveDir.sqrMagnitude);
     }
 
 

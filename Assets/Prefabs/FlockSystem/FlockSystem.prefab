@@ -88,6 +88,7 @@ MonoBehaviour:
   obstacleAvoidDistance: 0.2
   obstacleAvoidStrength: 2
   isStrayed: 0
+  anim: {fileID: 6190407181396430508}
 --- !u!136 &28135896662794241
 CapsuleCollider:
   m_ObjectHideFlags: 0
