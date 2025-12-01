@@ -53,7 +53,12 @@ public class LevelManager : MonoBehaviour
         SaveProgress();
         SceneManager.LoadScene(lvl.sceneName);
     }
+    public void LoadMainMenu()
+    {
 
+        SaveProgress();
+        SceneManager.LoadScene("mainmenu");
+    }
     // Load next level
     public void LoadNextLevel()
     {

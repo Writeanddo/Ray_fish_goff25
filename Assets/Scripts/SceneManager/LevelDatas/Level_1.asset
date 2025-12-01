@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8feb0613bbb482d4da9b94391245bbf1, type: 3}
   m_Name: Level_1
   m_EditorClassIdentifier: 
-  levelName: 
-  sceneName: 
-  levelIndex: 0
+  levelName: inferno
+  sceneName: inferno
+  levelIndex: 1

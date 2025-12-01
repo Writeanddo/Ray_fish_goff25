@@ -12,4 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0332b8dac6bbde54ca886ea670da346a, type: 3}
   m_Name: LevelDatabase
   m_EditorClassIdentifier: 
-  levels: []
+  levels:
+  - {fileID: 11400000, guid: 319ac46f4dec72f49a2cbc370e23709b, type: 2}
+  - {fileID: 11400000, guid: db5a43ab69da53f47b8c33a4566f9862, type: 2}
+  - {fileID: 11400000, guid: 10879788fc2c29744b11e8b25f1d754b, type: 2}
+  - {fileID: 11400000, guid: e4fd43cfd5218cc4a8b3b55143e779da, type: 2}
+  - {fileID: 11400000, guid: 816fe8ba610b2ee4a95fcda82ac373c8, type: 2}
+  - {fileID: 11400000, guid: 5383c456ae8696b4fa9468095191c0d3, type: 2}
+  - {fileID: 11400000, guid: 6a9624321e788aa46841df97ca7c4975, type: 2}
+  - {fileID: 11400000, guid: fdcbbf2c6dc9a134ea775b90784aa4b5, type: 2}
