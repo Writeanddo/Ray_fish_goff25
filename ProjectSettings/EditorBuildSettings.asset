@@ -6,8 +6,29 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/F_FinalTest.unity
-    guid: 682d3b8188c7ca14e89358b8fc8a2957
+    path: Assets/Scenes/mainmenu.unity
+    guid: b98a1f8b938015448b19568c9f8dbc14
+  - enabled: 1
+    path: Assets/Scenes/Hanie/inferno.unity
+    guid: ed02356502f919842b0ba77b838d58f9
+  - enabled: 1
+    path: Assets/Scenes/moptam/test3.unity
+    guid: f5591e6a316f67d43bb3a6e2736da404
+  - enabled: 1
+    path: Assets/Scenes/moptam/test.unity
+    guid: 827eacccd113fef44a92d52d7bb070e6
+  - enabled: 1
+    path: Assets/Scenes/moptam/mher.unity
+    guid: f8311f6006059874298298b21bce9399
+  - enabled: 1
+    path: Assets/Scenes/moptam/test2.unity
+    guid: fea801c90511a8d4f829be54ceff87ef
+  - enabled: 1
+    path: Assets/Scenes/Hanie/farbod_mher.unity
+    guid: 8bad5f7e63f82064aa785eaf8b44e75a
+  - enabled: 1
+    path: Assets/Scenes/Erfan/map_erfan.unity
+    guid: abe114317c46f824592646a4a9424bca
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0
