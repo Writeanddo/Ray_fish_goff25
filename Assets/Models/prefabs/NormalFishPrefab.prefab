@@ -29,8 +29,8 @@ Transform:
   m_GameObject: {fileID: 73441817255317656}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.02, y: 0.02, z: 0.02}
+  m_LocalPosition: {x: -0.0088195, y: -0.019169, z: 0.00099927}
+  m_LocalScale: {x: 0.030470772, y: 0.030470772, z: 0.030470772}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 7143026887975821458}
@@ -61,6 +61,7 @@ MonoBehaviour:
   obstacleAvoidDistance: 0.2
   obstacleAvoidStrength: 5
   isStrayed: 0
+  anim: {fileID: 0}
 --- !u!114 &-6938738264580800122
 MonoBehaviour:
   m_ObjectHideFlags: 0
