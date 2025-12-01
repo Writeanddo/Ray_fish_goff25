@@ -19,6 +19,9 @@ public class GateController : MonoBehaviour
     private bool isOpening = false;
     private Vector3 initialLocalPos;
     private Coroutine currentGateRoutine;
+
+    [HideInInspector] public int activeHandles = 0;
+
     public enum GateType
     {
         Exit,

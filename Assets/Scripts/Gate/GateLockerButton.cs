@@ -12,7 +12,7 @@ public class GateLockerButton : MonoBehaviour
     public float detectionRadius = 1.5f;
 
     private bool isHandleOpened = false;
-    private Coroutine currentRotationRoutine; 
+    private Coroutine currentRotationRoutine;
 
     private void Start()
     {
@@ -24,23 +24,45 @@ public class GateLockerButton : MonoBehaviour
     {
         bool agentNearby = CheckForAgents();
 
+        // ----------------- OPEN -----------------
         if (agentNearby && !isHandleOpened)
         {
             isHandleOpened = true;
+
+            if (isFlipflopped)
+                gate.activeHandles++;
+
             gate.OpenLockedGate();
 
-    
             HandleRotationTo(45f);
             SetLight(Color.green);
         }
-        else if (!agentNearby && isHandleOpened && isFlipflopped)
+
+        // ----------------- CLOSE -----------------
+        else if (!agentNearby && isHandleOpened)
         {
             isHandleOpened = false;
-            gate.CloseLockedGate();
 
- 
-            HandleRotationTo(-45f);
-            SetLight(Color.red);
+            if (isFlipflopped)
+            {
+                gate.activeHandles--;
+
+
+                HandleRotationTo(-45f);
+                SetLight(Color.red);
+
+          
+                if (gate.activeHandles == 0)
+                {
+                    gate.CloseLockedGate();
+                }
+            }
+            else
+            {
+                gate.CloseLockedGate();
+                HandleRotationTo(-45f);
+                SetLight(Color.red);
+            }
         }
     }
 
@@ -51,27 +73,18 @@ public class GateLockerButton : MonoBehaviour
         {
             FlockAgent agent = hit.GetComponent<FlockAgent>();
             if (agent != null && (agent.isStrayed || agent.isAgentMother))
-            {
                 return true;
-            }
         }
         return false;
     }
 
-
     private void HandleRotationTo(float targetZAngle)
     {
-      
         if (currentRotationRoutine != null)
-        {
             StopCoroutine(currentRotationRoutine);
-        }
-
 
         if (handleTransform != null)
-        {
             currentRotationRoutine = StartCoroutine(RotateHandle(targetZAngle));
-        }
     }
 
     public void SetLight(Color light)
@@ -82,7 +95,6 @@ public class GateLockerButton : MonoBehaviour
 
     private IEnumerator RotateHandle(float targetZ)
     {
-
         Quaternion startRot = handleTransform.localRotation;
 
         float fixedX = -180f;
@@ -94,13 +106,12 @@ public class GateLockerButton : MonoBehaviour
         while (t < 1f)
         {
             t += Time.deltaTime / rotateDuration;
-     
             handleTransform.localRotation = Quaternion.Lerp(startRot, endRot, t);
             yield return null;
         }
 
         handleTransform.localRotation = endRot;
-        currentRotationRoutine = null; 
+        currentRotationRoutine = null;
     }
 
     private void OnDrawGizmosSelected()

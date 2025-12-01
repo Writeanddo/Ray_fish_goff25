@@ -184,7 +184,6 @@ public class FlockAgent : MonoBehaviour
 
         HandleStrayedTracking();
         MoveAndRotate(currentMoveDir, currentSpeed);
-        Debug.Log("currenMovDir: " + currentMoveDir.sqrMagnitude);
     }
 
 
