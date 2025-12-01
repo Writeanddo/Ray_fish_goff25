@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 6495388505115324432}
   - component: {fileID: 8952002751533609951}
   - component: {fileID: 5523126798770675920}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Wall_Chiseled
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -106,5 +106,5 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 4.90649, y: 10.446257, z: 0.64912426}
-  m_Center: {x: -0.026769161, y: -0.5856657, z: -0.0000009536743}
+  m_Size: {x: 5.6694045, y: 10.446257, z: 1.0764568}
+  m_Center: {x: 0.1850264, y: -0.5856657, z: -0.017980605}
