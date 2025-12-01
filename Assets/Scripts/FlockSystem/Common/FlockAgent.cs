@@ -1,43 +1,47 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using static ChildFishBehaviorSystem;
 
 public class FlockAgent : MonoBehaviour
 {
     [Header("Agent Settings")]
-    public bool isAgentMother = false;  
-    public float dangerFleeSpeed = 2f;   
-    public float currentFleeSpeed = 2f;   
-    public float smoothTurn = 3f;             
+    public bool isAgentMother = false;
+    public float dangerFleeSpeed = 2f;
+    public float currentFleeSpeed = 2f;
+    public float smoothTurn = 3f;
 
-    public float zoneBorderMargin = 2f;       
-    public float zoneBorderAvoidStrength = 0.002f; 
+    public float zoneBorderMargin = 2f;
+    public float zoneBorderAvoidStrength = 0.002f;
 
-    
+
     public LayerMask obstacleMask;
     public float obstacleAvoidDistance = 2f;
     public float obstacleAvoidStrength = 1f;
 
     private ChildFishBehaviorSystem childBehavior;
-    private FlockManager flockManager;           
-    private Vector3 moveDir = Vector3.zero;       
+    private FlockManager flockManager;
+    private Vector3 moveDir = Vector3.zero;
 
     private bool shouldApplyDispersionForce = false;
     private Vector3 dispersionVelocity = Vector3.zero;
-    private bool isAgentFreezed = false;      
+    private bool isAgentFreezed = false;
 
-    public bool isStrayed;           
-    private bool isImprisoned;               
-    private bool isJustStrayed = true;              
-    private bool isReachedToMaxRange = false;      
-    private Vector3 beginningStrayedPos;            
+    public bool isStrayed;
+    private bool isImprisoned;
+    private bool isJustStrayed = true;
+    private bool isReachedToMaxRange = false;
+    private Vector3 beginningStrayedPos;
 
 
     private bool isGuidedByCurrent = false;
 
+
+    [Header("Agent Animation Settings")]
+    public Animator anim;
     private void Start()
     {
-     
+
         if (isAgentMother) flockManager = GetComponent<FlockManager>();
         else childBehavior = GetComponent<ChildFishBehaviorSystem>();
 
@@ -94,6 +98,8 @@ public class FlockAgent : MonoBehaviour
 
             if (dist < dp.radius)
             {
+
+
                 if (isAgentFreezed) UnfreezeFlockMother();
 
                 Vector3 away = (flatPos - flatDanger).normalized;
@@ -125,6 +131,7 @@ public class FlockAgent : MonoBehaviour
 
             if (dist < sp.radius)
             {
+
                 Vector3 away = (flatPos - flatScatter).normalized;
                 float intensity = Mathf.Lerp(1f, 0f, dist / sp.radius);
                 fleeDir += away * intensity;
@@ -152,9 +159,13 @@ public class FlockAgent : MonoBehaviour
         if (obstacleAvoid != Vector3.zero)
             moveDir = Vector3.Lerp(moveDir, obstacleAvoid.normalized, Time.deltaTime * smoothTurn * 2f);
 
-    
-       // if (!isAgentMother && childBehavior != null && childBehavior.isStrayed)
-            moveDir = Vector3.Lerp(moveDir, Vector3.zero, Time.deltaTime);
+
+
+        moveDir = Vector3.Lerp(moveDir, Vector3.zero, Time.deltaTime);
+        if (anim != null)
+        {
+            anim.SetFloat("Speed", moveDir.sqrMagnitude);
+        }
     }
 
     private void Update()
@@ -173,6 +184,7 @@ public class FlockAgent : MonoBehaviour
 
         HandleStrayedTracking();
         MoveAndRotate(currentMoveDir, currentSpeed);
+        Debug.Log("currenMovDir: " + currentMoveDir.sqrMagnitude);
     }
 
 
@@ -279,7 +291,7 @@ public class FlockAgent : MonoBehaviour
             }
         }
 
-   
+
         Collider[] obstacles = Physics.OverlapSphere(pos, obstacleAvoidDistance, obstacleMask);
         foreach (var obs in obstacles)
         {
@@ -288,7 +300,7 @@ public class FlockAgent : MonoBehaviour
             avoid += away;
         }
 
-    
+
         if (shouldApplyDispersionForce || dispersionVelocity.sqrMagnitude > 0.001f)
         {
             avoid += dispersionVelocity.normalized * 0.5f;
@@ -300,7 +312,8 @@ public class FlockAgent : MonoBehaviour
 
     public void EnterGuidedFlow()
     {
-        if (flockManager != null && isAgentMother) {
+        if (flockManager != null && isAgentMother)
+        {
             flockManager.ForceAllFishSoftStray();
         }
         isGuidedByCurrent = true;
